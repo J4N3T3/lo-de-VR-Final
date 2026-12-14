@@ -4,6 +4,7 @@ using UnityEngine;
 public class Jump : MonoBehaviour
 {
     public GameObject speechBubble;
+    bool isInside = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,15 +21,26 @@ public class Jump : MonoBehaviour
         speechBubble.SetActive(true);
     }
 
-    public void StartJump()
+    public void StartMessage()
     {
-        Debug.Log("cachau");
+        Debug.Log("in");
+        isInside = true;
         Show();
+    }
+
+    public void EndMessage()
+    {
+        Debug.Log("out");
+        isInside = false;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (isInside==false)
+        {
+            Hide();
+        }
         
     }
 }
