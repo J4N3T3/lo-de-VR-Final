@@ -11,12 +11,20 @@ public class Trigger : MonoBehaviour
 
     }
 
-    private void OnTriggerStay(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         
         if (other.gameObject.tag == "CubeTrigger")
         {
-            jumpObject.StartJump();
+            jumpObject.StartMessage();
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.tag == "CubeTrigger")
+        {
+            jumpObject.EndMessage();
         }
     }
 
