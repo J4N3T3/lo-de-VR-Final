@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class Trigger : MonoBehaviour
 {
-    public Jump jumpObject;
+    public FirstTextAppear FirstText;
+    public WrongObjectText WrongObject;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,17 +16,27 @@ public class Trigger : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         
-        if (other.gameObject.tag == "CubeTrigger")
+        if (other.gameObject.tag == "FirstCorrect")
         {
-            jumpObject.StartMessage();
+            FirstText.StartMessage();
+        }
+        else
+        {
+            WrongObject.StartMessage();
+            FirstText.WrongInside();
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag == "CubeTrigger")
+        if (other.gameObject.tag == "FirstCorrect")
         {
-            jumpObject.EndMessage();
+            FirstText.EndMessage();
+        }
+        else
+        {
+            WrongObject.EndMessage();
+            FirstText.WrongOutside();
         }
     }
 

@@ -1,7 +1,6 @@
-using System.Collections;
 using UnityEngine;
 
-public class Jump : MonoBehaviour
+public class WrongObjectText : MonoBehaviour
 {
     public GameObject speechBubble;
     bool isInside = false;
@@ -10,7 +9,6 @@ public class Jump : MonoBehaviour
     {
         Hide();
     }
-
     void Hide()
     {
         speechBubble.SetActive(false);
@@ -20,27 +18,27 @@ public class Jump : MonoBehaviour
     {
         speechBubble.SetActive(true);
     }
-
     public void StartMessage()
     {
-        Debug.Log("in");
+        Debug.Log("aparece");
         isInside = true;
-        Show();
     }
 
     public void EndMessage()
     {
-        Debug.Log("out");
-        isInside = false;
+        Debug.Log("desaparece");
+        isInside=false;
     }
-
     // Update is called once per frame
     void Update()
     {
-        if (isInside==false)
+        if (isInside == true)
+        {
+            Show();
+        }
+        else
         {
             Hide();
         }
-        
     }
 }
