@@ -40,7 +40,6 @@ public class FirstTextAppear : MonoBehaviour
     public void StartMessage()
     {
         Debug.Log("in");
-        wrongInside = false;
         isInside = true;
         Show();
     }
@@ -54,14 +53,18 @@ public class FirstTextAppear : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isInside==true && speechBubbleFirst.activeSelf == true)
+        if (isInside==true && wrongInside == false)
         {
-            Hide();
             nextText.NextText();
+            Hide();
         }
         else if (wrongInside==true)
         {
             Hide();
+        }
+        else if (wrongInside==false && isInside == false && speechBubbleFirst.activeSelf == false && nextText.isActiveAndEnabled==false)
+        {
+            Show();
         }
 
     }

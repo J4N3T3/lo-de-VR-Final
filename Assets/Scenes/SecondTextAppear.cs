@@ -34,5 +34,6 @@ public class SecondTextAppear : MonoBehaviour
         {
             Show();
         }
+
     }
 }

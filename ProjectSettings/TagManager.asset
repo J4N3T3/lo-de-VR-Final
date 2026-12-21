@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Anchor
   - CubeTrigger
+  - FirstCorrect
   layers:
   - Default
   - TransparentFX
